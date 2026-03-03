@@ -1,0 +1,8 @@
+{
+  "data_path": "examples/sample_credit.csv",
+  "target_column": "default",
+  "primary_metric": "f1",
+  "seed": 42,
+  "total_time_sec": 74.30352997779846,
+  "total_runs": 5
+}

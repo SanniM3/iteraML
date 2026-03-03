@@ -1,0 +1,206 @@
+{
+  "dataset": {
+    "n_rows": 100,
+    "n_cols": 7,
+    "target_name": "default",
+    "task": "binary",
+    "n_classes": 2,
+    "dataset_hash": "d9dea6d7f7320d8912fb9cd5b122b45ef30f1d6a4873fb071f1b75b10e3481aa"
+  },
+  "target": {
+    "class_counts": {
+      "0": 81,
+      "1": 19
+    },
+    "imbalance_ratio": 4.26,
+    "is_severely_imbalanced": false,
+    "suggested_metrics": [
+      "f1",
+      "roc_auc",
+      "balanced_accuracy"
+    ]
+  },
+  "columns": [
+    {
+      "name": "age",
+      "inferred_type": "numeric",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 41,
+      "unique_pct": 0.41,
+      "should_drop": "False",
+      "high_missing": "False",
+      "high_cardinality": false,
+      "stats": {
+        "mean": 41.89,
+        "std": 11.54778827920802,
+        "min": 23.0,
+        "max": 63.0,
+        "median": 42.0,
+        "q1": 31.75,
+        "q3": 51.25,
+        "near_zero_variance": "False",
+        "has_outliers": "False"
+      }
+    },
+    {
+      "name": "income",
+      "inferred_type": "numeric",
+      "missing_count": 2,
+      "missing_pct": 0.02,
+      "unique_count": 66,
+      "unique_pct": 0.66,
+      "should_drop": "False",
+      "high_missing": "False",
+      "high_cardinality": true,
+      "stats": {
+        "mean": 58237.9693877551,
+        "std": 19392.57625971196,
+        "min": 27000.0,
+        "max": 93000.0,
+        "median": 57500.0,
+        "q1": 42000.0,
+        "q3": 74750.0,
+        "near_zero_variance": "False",
+        "has_outliers": "False"
+      }
+    },
+    {
+      "name": "years_employed",
+      "inferred_type": "numeric",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 31,
+      "unique_pct": 0.31,
+      "should_drop": "False",
+      "high_missing": "False",
+      "high_cardinality": false,
+      "stats": {
+        "mean": 13.54,
+        "std": 9.092587723808416,
+        "min": 1.0,
+        "max": 31.0,
+        "median": 12.5,
+        "q1": 5.0,
+        "q3": 21.0,
+        "near_zero_variance": "False",
+        "has_outliers": "False"
+      }
+    },
+    {
+      "name": "education",
+      "inferred_type": "categorical",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 4,
+      "unique_pct": 0.04,
+      "should_drop": "False",
+      "high_missing": "False",
+      "high_cardinality": false,
+      "stats": {
+        "top_values": {
+          "bachelors": 43,
+          "masters": 24,
+          "high_school": 22,
+          "phd": 11
+        },
+        "mode": "bachelors",
+        "mode_frequency": 43
+      }
+    },
+    {
+      "name": "marital_status",
+      "inferred_type": "categorical",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 3,
+      "unique_pct": 0.03,
+      "should_drop": "False",
+      "high_missing": "False",
+      "high_cardinality": false,
+      "stats": {
+        "top_values": {
+          "married": 47,
+          "single": 36,
+          "divorced": 17
+        },
+        "mode": "married",
+        "mode_frequency": 47
+      }
+    },
+    {
+      "name": "has_mortgage",
+      "inferred_type": "bool",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 2,
+      "unique_pct": 0.02,
+      "should_drop": "False",
+      "high_missing": "False",
+      "high_cardinality": false,
+      "stats": {
+        "top_values": {
+          "True": 57,
+          "False": 43
+        },
+        "mode": "True",
+        "mode_frequency": 57
+      }
+    },
+    {
+      "name": "credit_score",
+      "inferred_type": "numeric",
+      "missing_count": 0,
+      "missing_pct": 0.0,
+      "unique_count": 60,
+      "unique_pct": 0.6,
+      "should_drop": "False",
+      "high_missing": "False",
+      "high_cardinality": true,
+      "stats": {
+        "mean": 686.55,
+        "std": 93.46499101510973,
+        "min": 505.0,
+        "max": 825.0,
+        "median": 700.0,
+        "q1": 623.75,
+        "q3": 770.0,
+        "near_zero_variance": "False",
+        "has_outliers": "False"
+      }
+    }
+  ],
+  "leakage_checks": {
+    "suspicious_columns": [
+      {
+        "column": "age",
+        "reason": "high_mutual_info",
+        "value": 0.9328
+      },
+      {
+        "column": "income",
+        "reason": "high_mutual_info",
+        "value": 1.0
+      },
+      {
+        "column": "years_employed",
+        "reason": "high_mutual_info",
+        "value": 0.9664
+      },
+      {
+        "column": "credit_score",
+        "reason": "high_mutual_info",
+        "value": 0.9755
+      }
+    ],
+    "duplicates_across_splits_risk": false,
+    "id_columns_detected": []
+  },
+  "split_recommendation": {
+    "method": "stratified_kfold",
+    "rationale": "Standard stratified cross-validation preserves class distribution."
+  },
+  "warnings": [
+    "Potential leakage detected in columns: ['age', 'income', 'years_employed', 'credit_score']. Review before training."
+  ]
+}
